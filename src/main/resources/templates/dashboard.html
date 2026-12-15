@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | SmartPlacement</title>
+
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fd;
+            color: #172033;
+        }
+        nav {
+            background: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e6eaf2;
+        }
+        .brand { color: #3157d5; font-weight: bold; font-size: 22px; }
+        button, .primary {
+            background: #3157d5;
+            color: white;
+            border: 0;
+            padding: 12px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        main {
+            max-width: 1050px;
+            margin: 50px auto;
+            padding: 0 22px;
+        }
+        .panel {
+            background: white;
+            padding: 32px;
+            border-radius: 14px;
+            margin-bottom: 22px;
+            box-shadow: 0 8px 25px rgba(30,50,90,.05);
+        }
+        .muted { color: #758096; }
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="brand">SP SmartPlacement</div>
+
+    <form th:action="@{/logout}" method="post">
+        <input type="hidden"
+               th:name="${_csrf.parameterName}"
+               th:value="${_csrf.token}">
+        <button type="submit">Logout</button>
+    </form>
+</nav>
+
+<main>
+
+    <section class="panel">
+
+        <h1>Welcome to your dashboard!</h1>
+
+        <p class="muted">
+            You are successfully logged in to SmartPlacement.
+        </p>
+
+        <p>
+            <strong>Account email:</strong>
+            <span th:text="${email}"></span>
+        </p>
+
+        <div class="actions">
+            <a class="primary" th:href="@{/student/profile}">
+                My Profile
+            </a>
+
+            <a class="primary" th:href="@{/student/jobs}">
+                Browse Jobs
+            </a>
+
+            <a class="primary" th:href="@{/student/applications}">
+                My Applications
+            </a>
+        </div>
+
+    </section>
+
+    <section class="panel">
+        <h2>Student Portal</h2>
+        <p class="muted">
+            Explore job opportunities, submit applications
+            and track your placement progress.
+        </p>
+    </section>
+
+</main>
+</body>
+</html>

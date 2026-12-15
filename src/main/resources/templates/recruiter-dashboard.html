@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recruiter Dashboard | SmartPlacement</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fd;
+            color: #172033;
+        }
+
+        nav {
+            background: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e6eaf2;
+        }
+
+        .brand {
+            color: #3157d5;
+            font-weight: bold;
+            font-size: 22px;
+        }
+
+        button, .primary {
+            background: #3157d5;
+            color: white;
+            border: 0;
+            padding: 12px 19px;
+            border-radius: 7px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 22px;
+        }
+
+        .panel {
+            background: white;
+            padding: 28px;
+            border-radius: 14px;
+            margin-bottom: 22px;
+            box-shadow: 0 8px 25px rgba(30,50,90,.05);
+        }
+
+        .muted { color: #758096; }
+
+        .stats { display: flex; gap: 20px; flex-wrap: wrap; }
+
+        .stat {
+            background: #f4f7fd;
+            padding: 18px 22px;
+            border-radius: 10px;
+            min-width: 180px;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 26px;
+            margin-top: 8px;
+        }
+
+        .job {
+            padding: 18px 0;
+            border-bottom: 1px solid #e6eaf2;
+        }
+
+        .job:last-child { border-bottom: 0; }
+
+        .success {
+            padding: 13px;
+            border-radius: 7px;
+            background: #eaf8ef;
+            color: #237a40;
+            margin-bottom: 20px;
+        }
+
+        .empty {
+            padding: 25px;
+            background: #f7f8fc;
+            border-radius: 10px;
+            color: #758096;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="brand">SP SmartPlacement | Recruiter</div>
+
+    <form th:action="@{/logout}" method="post">
+        <input type="hidden"
+               th:name="${_csrf.parameterName}"
+               th:value="${_csrf.token}">
+        <button type="submit">Logout</button>
+    </form>
+</nav>
+
+<main>
+
+    <section class="panel">
+
+        <h1>Welcome, <span th:text="${companyName}"></span>!</h1>
+
+        <p class="muted">
+            Manage your company's job opportunities and student applications.
+        </p>
+
+        <div class="stats">
+            <div class="stat">
+                Published job posts
+                <strong th:text="${jobCount}">0</strong>
+            </div>
+        </div>
+
+        <p style="margin-top:25px">
+            <a class="primary" th:href="@{/recruiter/jobs/new}">
+                + Publish New Job
+            </a>
+
+            <a class="primary" th:href="@{/recruiter/applications}">
+                View Applications
+            </a>
+        </p>
+
+    </section>
+
+    <div class="success"
+         th:if="${successMessage}"
+         th:text="${successMessage}">
+    </div>
+
+    <section class="panel">
+
+        <h2>Your Job Opportunities</h2>
+
+        <div class="empty" th:if="${#lists.isEmpty(jobs)}">
+            You have not published any jobs yet.
+        </div>
+
+        <div th:each="job : ${jobs}" class="job">
+
+            <h3 th:text="${job.title}">Job title</h3>
+
+            <p class="muted">
+                <span th:text="${job.companyName}"></span>
+                ·
+                <span th:text="${job.location}"></span>
+                ·
+                <span th:text="${job.employmentType}"></span>
+            </p>
+
+            <p th:text="${job.description}"></p>
+
+            <p class="muted">
+                Application deadline:
+                <strong th:text="${job.applicationDeadline}"></strong>
+            </p>
+
+            <p>
+                <span th:if="${job.active}">Status: Active</span>
+                <span th:unless="${job.active}">Status: Inactive</span>
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | SmartPlacement</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fd;
+            color: #172033;
+        }
+
+        nav {
+            background: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e6eaf2;
+        }
+
+        .brand {
+            color: #3157d5;
+            font-weight: bold;
+            font-size: 22px;
+        }
+
+        button {
+            background: #3157d5;
+            color: white;
+            border: 0;
+            padding: 10px 15px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(30,50,90,.05);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .stat {
+            background: #f4f7fd;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 30px;
+            margin-top: 10px;
+            color: #3157d5;
+        }
+
+        .table-wrap { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e6eaf2;
+            font-size: 14px;
+        }
+
+        th { background: #f5f7fc; }
+
+        select {
+            padding: 9px;
+            border: 1px solid #dce2ee;
+            border-radius: 7px;
+        }
+
+        .success {
+            padding: 13px;
+            background: #eaf8ef;
+            color: #237a40;
+            border-radius: 7px;
+            margin-bottom: 18px;
+        }
+
+        .error {
+            padding: 13px;
+            background: #fff0f0;
+            color: #c62828;
+            border-radius: 7px;
+            margin-bottom: 18px;
+        }
+
+        .status {
+            font-weight: bold;
+            color: #3157d5;
+        }
+
+        form { display: inline; }
+
+        @media(max-width: 800px) {
+            .stats { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media(max-width: 480px) {
+            .stats { grid-template-columns: 1fr; }
+            nav { padding: 16px; }
+            .brand { font-size: 17px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="brand">SP SmartPlacement | Administrator</div>
+
+    <form th:action="@{/logout}" method="post">
+        <input type="hidden"
+               th:name="${_csrf.parameterName}"
+               th:value="${_csrf.token}">
+
+        <button type="submit">Logout</button>
+    </form>
+</nav>
+
+<main>
+
+    <h1>Administrator Dashboard</h1>
+
+    <p>Monitor and manage the placement management system.</p>
+
+    <div class="success"
+         th:if="${successMessage}"
+         th:text="${successMessage}">
+    </div>
+
+    <div class="error"
+         th:if="${errorMessage}"
+         th:text="${errorMessage}">
+    </div>
+
+    <!-- Statistics -->
+
+    <section class="panel">
+
+        <h2>Placement Overview</h2>
+
+        <div class="stats">
+
+            <div class="stat">
+                Total Students
+                <strong th:text="${studentCount}">0</strong>
+            </div>
+
+            <div class="stat">
+                Total Recruiters
+                <strong th:text="${recruiterCount}">0</strong>
+            </div>
+
+            <div class="stat">
+                Published Jobs
+                <strong th:text="${jobCount}">0</strong>
+            </div>
+
+            <div class="stat">
+                Applications
+                <strong th:text="${applicationCount}">0</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Students -->
+
+    <section class="panel">
+
+        <h2>Registered Students</h2>
+
+        <div class="table-wrap">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="student : ${students}">
+                        <td th:text="${student.id}"></td>
+                        <td th:text="${student.fullName}"></td>
+                        <td th:text="${student.email}"></td>
+                        <td th:text="${student.role}"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- Recruiters -->
+
+    <section class="panel">
+
+        <h2>Registered Recruiters</h2>
+
+        <div class="table-wrap">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="recruiter : ${recruiters}">
+                        <td th:text="${recruiter.id}"></td>
+                        <td th:text="${recruiter.fullName}"></td>
+                        <td th:text="${recruiter.email}"></td>
+                        <td th:text="${recruiter.role}"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- Jobs -->
+
+    <section class="panel">
+
+        <h2>Manage Published Jobs</h2>
+
+        <div class="table-wrap">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Job</th>
+                        <th>Company</th>
+                        <th>Location</th>
+                        <th>Deadline</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="jobItem : ${jobs}">
+
+                        <td th:text="${jobItem.id}"></td>
+
+                        <td th:text="${jobItem.title}"></td>
+
+                        <td th:text="${jobItem.companyName}"></td>
+
+                        <td th:text="${jobItem.location}"></td>
+
+                        <td th:text="${jobItem.applicationDeadline}"></td>
+
+                        <td th:text="${jobItem.active ? 'Active' : 'Inactive'}"></td>
+
+                        <td>
+                            <form
+                                th:action="@{/admin/jobs/{id}/toggle(id=${jobItem.id})}"
+                                method="post">
+
+                                <input type="hidden"
+                                       th:name="${_csrf.parameterName}"
+                                       th:value="${_csrf.token}">
+
+                                <button type="submit"
+                                        th:text="${jobItem.active ? 'Deactivate' : 'Activate'}">
+                                </button>
+
+                            </form>
+                        </td>
+
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- Applications -->
+
+    <section class="panel">
+
+        <h2>Manage All Applications</h2>
+
+        <div class="table-wrap">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Student</th>
+                        <th>Job</th>
+                        <th>Company</th>
+                        <th>Current Status</th>
+                        <th>Update Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="appItem : ${applications}">
+
+                        <td th:text="${appItem.id}"></td>
+
+                        <td th:text="${appItem.student.fullName}"></td>
+
+                        <td th:text="${appItem.job.title}"></td>
+
+                        <td th:text="${appItem.job.companyName}"></td>
+
+                        <td class="status"
+                            th:text="${appItem.status}">
+                        </td>
+
+                        <td>
+
+                            <form
+                                th:action="@{/admin/applications/{id}/status(id=${appItem.id})}"
+                                method="post">
+
+                                <input type="hidden"
+                                       th:name="${_csrf.parameterName}"
+                                       th:value="${_csrf.token}">
+
+                                <select name="status" required>
+
+                                    <option value="" disabled selected>
+                                        Select status
+                                    </option>
+
+                                    <option
+                                        th:each="status : ${availableStatuses}"
+                                        th:value="${status}"
+                                        th:text="${status}">
+                                    </option>
+
+                                </select>
+
+                                <button type="submit">Update</button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

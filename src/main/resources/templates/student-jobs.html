@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Jobs | SmartPlacement</title>
+
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fd;
+            color: #172033;
+        }
+        nav {
+            background: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e6eaf2;
+        }
+        .brand {
+            color: #3157d5;
+            font-size: 22px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        nav a:not(.brand) {
+            color: #3157d5;
+            text-decoration: none;
+        }
+        main {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 22px;
+        }
+        .job {
+            background: white;
+            padding: 25px;
+            margin: 18px 0;
+            border-radius: 13px;
+            box-shadow: 0 8px 25px rgba(30,50,90,.05);
+        }
+        .job h2 { margin-top: 0; }
+        .muted { color: #758096; }
+        .description { line-height: 1.6; white-space: pre-line; }
+        .button {
+            display: inline-block;
+            padding: 11px 20px;
+            background: #3157d5;
+            color: white;
+            text-decoration: none;
+            border: 0;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+        .applied {
+            color: #237a40;
+            font-weight: bold;
+        }
+        .alert {
+            padding: 13px;
+            margin: 15px 0;
+            border-radius: 7px;
+        }
+        .success { background: #eaf8ef; color: #237a40; }
+        .error { background: #fff0f0; color: #c62828; }
+        .empty {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            color: #758096;
+        }
+        form { display: inline; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="/" class="brand">SP SmartPlacement</a>
+
+    <div>
+        <a th:href="@{/student/dashboard}">Dashboard</a>
+        &nbsp; | &nbsp;
+        <a th:href="@{/student/applications}">My Applications</a>
+    </div>
+</nav>
+
+<main>
+
+    <h1>Available Job Opportunities</h1>
+    <p class="muted">
+        Explore opportunities published by registered recruiters.
+    </p>
+
+    <div class="alert success"
+         th:if="${successMessage}"
+         th:text="${successMessage}">
+    </div>
+
+    <div class="alert error"
+         th:if="${errorMessage}"
+         th:text="${errorMessage}">
+    </div>
+
+    <div class="empty" th:if="${#lists.isEmpty(jobs)}">
+        No active job opportunities are currently available.
+        Please check again later.
+    </div>
+
+    <div th:each="job : ${jobs}" class="job">
+
+        <h2 th:text="${job.title}">Job title</h2>
+
+        <p><strong th:text="${job.companyName}">Company</strong></p>
+
+        <p class="muted">
+            <span th:text="${job.location}"></span>
+            ·
+            <span th:text="${job.employmentType}"></span>
+        </p>
+
+        <p class="description"
+           th:text="${job.description}">
+        </p>
+
+        <p>
+            <strong>Required skills:</strong>
+            <span th:text="${job.requirements}"></span>
+        </p>
+
+        <p>
+            <strong>Salary / Stipend:</strong>
+            <span th:text="${job.salaryRange ?: 'Not specified'}"></span>
+        </p>
+
+        <p>
+            <strong>Application deadline:</strong>
+            <span th:text="${job.applicationDeadline}"></span>
+        </p>
+
+        <div th:if="${appliedJobIds.contains(job.id)}"
+             class="applied">
+            <icon></icon>
+            Application already submitted
+        </div>
+
+        <form th:unless="${appliedJobIds.contains(job.id)}"
+              th:action="@{/student/jobs/{id}/apply(id=${job.id})}"
+              method="post">
+
+            <input type="hidden"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}">
+
+            <button class="button" type="submit">
+                Apply Now
+            </button>
+        </form>
+
+    </div>
+
+</main>
+</body>
+</html>

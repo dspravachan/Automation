@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruiter Registration | SmartPlacement</title>
+
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fd;
+            color: #172033;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 25px;
+        }
+        .card {
+            width: 100%;
+            max-width: 550px;
+            background: white;
+            padding: 38px;
+            border-radius: 18px;
+            box-shadow: 0 12px 40px rgba(30,50,90,.08);
+        }
+        .brand { color: #3157d5; font-size: 23px; font-weight: bold; text-decoration: none; }
+        h1 { margin: 25px 0 8px; font-size: 28px; }
+        .subtitle { color: #758096; margin-bottom: 25px; }
+        label { display: block; font-weight: 600; margin: 15px 0 8px; }
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce2ee;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            border: 0;
+            border-radius: 8px;
+            background: #3157d5;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .error { color: #c62828; font-size: 13px; margin-top: 6px; }
+        .footer { text-align: center; margin-top: 22px; color: #758096; }
+        a { color: #3157d5; text-decoration: none; }
+    </style>
+</head>
+<body>
+<div class="card">
+
+    <a href="/" class="brand">SP SmartPlacement</a>
+
+    <h1>Recruiter Registration</h1>
+    <p class="subtitle">Create a company recruiter account to publish job opportunities.</p>
+
+    <form th:action="@{/recruiter/register}"
+          th:object="${recruiterForm}"
+          method="post">
+
+        <input type="hidden"
+               th:name="${_csrf.parameterName}"
+               th:value="${_csrf.token}">
+
+        <label>Recruiter Full Name</label>
+        <input type="text"
+               th:field="*{fullName}"
+               placeholder="Enter your full name"
+               autocomplete="name">
+        <div class="error"
+             th:if="${#fields.hasErrors('fullName')}"
+             th:errors="*{fullName}"></div>
+
+        <label>Company Name</label>
+        <input type="text"
+               th:field="*{companyName}"
+               placeholder="Enter company name">
+        <div class="error"
+             th:if="${#fields.hasErrors('companyName')}"
+             th:errors="*{companyName}"></div>
+
+        <label>Industry</label>
+        <input type="text"
+               th:field="*{industry}"
+               placeholder="Example: Information Technology">
+        <div class="error"
+             th:if="${#fields.hasErrors('industry')}"
+             th:errors="*{industry}"></div>
+
+        <label>Company Website (Optional)</label>
+        <input type="text"
+               th:field="*{companyWebsite}"
+               placeholder="https://www.example.com">
+
+        <label>Contact Phone (Optional)</label>
+        <input type="tel"
+               th:field="*{contactPhone}"
+               placeholder="Company contact number">
+
+        <label>Recruiter Email</label>
+        <input type="email"
+               th:field="*{email}"
+               placeholder="Enter your work email"
+               autocomplete="email">
+        <div class="error"
+             th:if="${#fields.hasErrors('email')}"
+             th:errors="*{email}"></div>
+
+        <label>Password</label>
+        <input type="password"
+               th:field="*{password}"
+               placeholder="Minimum 8 characters"
+               autocomplete="new-password">
+        <div class="error"
+             th:if="${#fields.hasErrors('password')}"
+             th:errors="*{password}"></div>
+
+        <button type="submit">Create Recruiter Account</button>
+    </form>
+
+    <p class="footer">
+        Already registered?
+        <a th:href="@{/login}">Sign In</a>
+    </p>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Applications | SmartPlacement</title>
+
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fd;
+            color: #172033;
+        }
+        nav {
+            background: white;
+            padding: 20px 7%;
+            border-bottom: 1px solid #e6eaf2;
+        }
+        nav a {
+            color: #3157d5;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        main {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 22px;
+        }
+        .card {
+            background: white;
+            padding: 25px;
+            margin: 18px 0;
+            border-radius: 13px;
+            box-shadow: 0 8px 25px rgba(30,50,90,.05);
+        }
+        .muted { color: #758096; }
+        .status {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 20px;
+            background: #eaf0ff;
+            color: #3157d5;
+            font-weight: bold;
+            font-size: 13px;
+        }
+        .empty {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            color: #758096;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a th:href="@{/dashboard}">← Student Dashboard</a>
+    &nbsp; | &nbsp;
+    <a th:href="@{/student/jobs}">Browse Jobs</a>
+</nav>
+
+<main>
+
+    <h1>My Job Applications</h1>
+    <p class="muted">
+        View your submitted applications and their latest status.
+    </p>
+
+    <div class="empty"
+         th:if="${#lists.isEmpty(applications)}">
+        You have not applied for any jobs yet.
+        <p>
+            <a th:href="@{/student/jobs}">Browse available jobs</a>
+        </p>
+    </div>
+
+    <div th:each="application : ${applications}"
+         class="card">
+
+        <h2 th:text="${application.job.title}">Job title</h2>
+
+        <p>
+            <strong th:text="${application.job.companyName}"></strong>
+        </p>
+
+        <p class="muted">
+            <span th:text="${application.job.location}"></span>
+            ·
+            <span th:text="${application.job.employmentType}"></span>
+        </p>
+
+        <p>
+            <strong>Applied on:</strong>
+            <span th:text="${application.appliedAt}"></span>
+        </p>
+
+        <p>
+            <strong>Application status:</strong>
+            <span class="status"
+                  th:text="${application.status}">
+            </span>
+        </p>
+
+    </div>
+
+</main>
+</body>
+</html>

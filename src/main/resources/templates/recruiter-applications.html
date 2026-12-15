@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Applications | SmartPlacement</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fd;
+            color: #172033;
+        }
+
+        nav {
+            background: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e6eaf2;
+        }
+
+        .brand {
+            color: #3157d5;
+            font-size: 21px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 18px;
+            border-radius: 13px;
+            box-shadow: 0 8px 25px rgba(30,50,90,.05);
+        }
+
+        .muted { color: #758096; }
+
+        .success {
+            padding: 13px;
+            border-radius: 7px;
+            background: #eaf8ef;
+            color: #237a40;
+            margin-bottom: 20px;
+        }
+
+        .error {
+            padding: 13px;
+            border-radius: 7px;
+            background: #fff0f0;
+            color: #c62828;
+            margin-bottom: 20px;
+        }
+
+        .status {
+            display: inline-block;
+            background: #eaf0ff;
+            color: #3157d5;
+            border-radius: 20px;
+            padding: 7px 12px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        select {
+            padding: 11px;
+            border: 1px solid #dce2ee;
+            border-radius: 7px;
+            margin-right: 10px;
+        }
+
+        button {
+            background: #3157d5;
+            color: white;
+            border: 0;
+            border-radius: 7px;
+            padding: 11px 17px;
+            cursor: pointer;
+        }
+
+        .empty {
+            padding: 30px;
+            border-radius: 10px;
+            background: white;
+            color: #758096;
+        }
+
+        form { margin-top: 18px; }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a class="brand" th:href="@{/recruiter/dashboard}">
+        SP SmartPlacement | Recruiter
+    </a>
+
+    <a th:href="@{/recruiter/dashboard}">
+        Back to Dashboard
+    </a>
+</nav>
+
+<main>
+
+    <h1>Manage Job Applications</h1>
+
+    <p class="muted">
+        Review student applications submitted for your company's job opportunities.
+    </p>
+
+    <div class="success"
+         th:if="${successMessage}"
+         th:text="${successMessage}">
+    </div>
+
+    <div class="error"
+         th:if="${errorMessage}"
+         th:text="${errorMessage}">
+    </div>
+
+    <div class="empty"
+         th:if="${#lists.isEmpty(applications)}">
+
+        No student applications have been received yet.
+
+    </div>
+
+    <div class="card"
+         th:each="appItem : ${applications}">
+
+        <h2 th:text="${appItem.job.title}">
+            Job title
+        </h2>
+
+        <p>
+            <strong>Company:</strong>
+            <span th:text="${appItem.job.companyName}"></span>
+        </p>
+
+        <p>
+            <strong>Student name:</strong>
+            <span th:text="${appItem.student.fullName}"></span>
+        </p>
+
+        <p>
+            <strong>Student email:</strong>
+            <span th:text="${appItem.student.email}"></span>
+        </p>
+
+        <p>
+            <strong>Applied on:</strong>
+            <span th:text="${appItem.appliedAt}"></span>
+        </p>
+
+        <p>
+            <strong>Current status:</strong>
+            <span class="status"
+                  th:text="${appItem.status}">
+            </span>
+        </p>
+
+        <form
+            th:action="@{/recruiter/applications/{id}/status(id=${appItem.id})}"
+            method="post">
+
+            <input type="hidden"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}">
+
+            <label>Update application status:</label>
+
+            <select name="status" required>
+
+                <option value="" disabled selected>
+                    Select new status
+                </option>
+
+                <option
+                    th:each="status : ${availableStatuses}"
+                    th:value="${status}"
+                    th:text="${status}"
+                    th:selected="${appItem.status == status}">
+                </option>
+
+            </select>
+
+            <button type="submit">
+                Update Status
+            </button>
+
+        </form>
+
+    </div>
+
+</main>
+
+</body>
+</html>

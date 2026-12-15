@@ -34,11 +34,19 @@ pipeline {
                     withCredentials([
                         string(
                             credentialsId: 'sonarqube-token',
-                            variable: 'sqp_27b297e245720c11f0202321c89cbb42bda5dbe4'
+                            variable: 'SONAR_TOKEN'
                         )
                     ]) {
                         bat 'call mvnw.cmd -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=smart-placement-system'
                     }
+                }
+            }
+        }
+
+        stage('Quality Gate') {
+            steps {
+                timeout(time: 10, unit: 'MINUTES') {
+                    waitForQualityGate abortPipeline: true
                 }
             }
         }
@@ -55,11 +63,11 @@ pipeline {
 
     post {
         success {
-            echo 'SMART PLACEMENT BUILD AND SONARQUBE ANALYSIS SUCCESSFUL!'
+            echo 'SMART PLACEMENT BUILD, SONARQUBE ANALYSIS AND QUALITY GATE SUCCESSFUL!'
         }
 
         failure {
-            echo 'SMART PLACEMENT BUILD OR SONARQUBE ANALYSIS FAILED!'
+            echo 'SMART PLACEMENT PIPELINE FAILED!'
         }
 
         always {

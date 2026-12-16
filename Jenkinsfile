@@ -51,6 +51,14 @@ pipeline {
             }
         }
 
+        stage('Docker Access Check') {
+            steps {
+                bat '"C:\\Users\\User\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" -H npipe:////./pipe/dockerDesktopLinuxEngine version'
+
+                bat '"C:\\Users\\User\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" -H npipe:////./pipe/dockerDesktopLinuxEngine ps'
+            }
+        }
+
         stage('Archive Artifact') {
             steps {
                 archiveArtifacts(
@@ -63,11 +71,11 @@ pipeline {
 
     post {
         success {
-            echo 'SMART PLACEMENT BUILD, SONARQUBE ANALYSIS AND QUALITY GATE SUCCESSFUL!'
+            echo 'SMART PLACEMENT CI PIPELINE SUCCESSFUL!'
         }
 
         failure {
-            echo 'SMART PLACEMENT PIPELINE FAILED!'
+            echo 'SMART PLACEMENT CI PIPELINE FAILED!'
         }
 
         always {

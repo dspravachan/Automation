@@ -1,0 +1,12 @@
+
+.git/
+.idea/
+.vscode/
+uploads/
+logs/
+*.log
+.env
+.env.*
+!.env.example
+application-local.properties
+application-secret.properties

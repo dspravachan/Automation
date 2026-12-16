@@ -51,13 +51,13 @@ pipeline {
             }
         }
 
-        stage('Docker Access Check') {
-            steps {
-                bat '"C:\\Users\\User\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" -H npipe:////./pipe/dockerDesktopLinuxEngine version'
+        
+stage('Docker Image Build') {
+    steps {
+        bat '"C:\\Users\\User\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" -H npipe:////./pipe/dockerDesktopLinuxEngine build -t smart-placement-system:%BUILD_NUMBER% -t smart-placement-system:latest .'
+    }
+}
 
-                bat '"C:\\Users\\User\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" -H npipe:////./pipe/dockerDesktopLinuxEngine ps'
-            }
-        }
 
         stage('Archive Artifact') {
             steps {

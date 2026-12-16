@@ -1,0 +1,60 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: placement-resumes
+  namespace: placement
+spec:
+  storageClassName: standard
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: smart-placement-app
+  namespace: placement
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: smart-placement-app
+  template:
+    metadata:
+      labels:
+        app: smart-placement-app
+    spec:
+      containers:
+        - name: smart-placement-app
+          image: smart-placement-system:6
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8081
+          envFrom:
+            - secretRef:
+                name: placement-db-env
+          volumeMounts:
+            - name: resume-storage
+              mountPath: /app/uploads/resumes
+      volumes:
+        - name: resume-storage
+          persistentVolumeClaim:
+            claimName: placement-resumes
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: smart-placement-service
+  namespace: placement
+spec:
+  type: ClusterIP
+  selector:
+    app: smart-placement-app
+  ports:
+    - protocol: TCP
+      port: 8081
+      targetPort: 8081

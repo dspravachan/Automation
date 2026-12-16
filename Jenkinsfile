@@ -51,13 +51,11 @@ pipeline {
             }
         }
 
-        
-stage('Docker Image Build') {
-    steps {
-        bat '"C:\\Users\\User\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" -H npipe:////./pipe/dockerDesktopLinuxEngine build -t smart-placement-system:%BUILD_NUMBER% -t smart-placement-system:latest .'
-    }
-}
-
+        stage('Docker Image Build') {
+            steps {
+                bat '"C:\\Users\\User\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" -H npipe:////./pipe/dockerDesktopLinuxEngine build -t smart-placement-system:%BUILD_NUMBER% -t smart-placement-system:latest .'
+            }
+        }
 
         stage('Archive Artifact') {
             steps {
@@ -70,16 +68,23 @@ stage('Docker Image Build') {
     }
 
     post {
-        success {
-            echo 'SMART PLACEMENT CI PIPELINE SUCCESSFUL!'
-        }
-
-        failure {
-            echo 'SMART PLACEMENT CI PIPELINE FAILED!'
-        }
-
         always {
-            echo 'Pipeline execution completed.'
+            script {
+                def buildStatus = currentBuild.currentResult ?: 'SUCCESS'
+
+                try {
+                    withCredentials([
+                        string(
+                            credentialsId: 'slack-webhook-url',
+                            variable: 'SLACK_WEBHOOK_URL'
+                        )
+                    ]) {
+                        bat "powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File scripts\\slack-notify.ps1 -Status ${buildStatus}"
+                    }
+                } catch (Exception ex) {
+                    echo 'Slack notification failed. Check Jenkins credentials and script.'
+                }
+            }
         }
     }
 }
